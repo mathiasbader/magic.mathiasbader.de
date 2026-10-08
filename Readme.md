@@ -11,6 +11,9 @@ ddev start
 
 Then open https://magic-go.local or https://www.magic-go.local.
 
+Production: https://magic.mathiasbader.de, deployed from `main` to `pages/magic.mathiasbader.de/`
+in KAS account `w021e1af` (shared with mathiasbader.de).
+
 ## Configuration
 
 Copy `config/db_example.php` to `config/db.php` (or `config/db_prod.php` for
