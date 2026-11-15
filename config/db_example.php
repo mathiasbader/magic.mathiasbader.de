@@ -2,7 +2,7 @@
 
 return [
     'host' => 'localhost',
-    'database' => 'magic-go.de',
+    'database' => 'magic.mathiasbader.de',
     'username' => 'root',
     'password' => '',
 ];

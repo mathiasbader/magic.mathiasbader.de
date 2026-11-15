@@ -1,4 +1,4 @@
-# Magic Go
+# Magic
 
 A personal Magic: The Gathering collection manager. Tracks owned cards, artists,
 and AI-suggested decks built from your collection.
@@ -9,7 +9,7 @@ and AI-suggested decks built from your collection.
 ddev start
 ```
 
-Then open https://magic-go.local or https://www.magic-go.local.
+Then open https://magic.mathiasbader.local.
 
 Production: https://magic.mathiasbader.de, deployed from `main` to `pages/magic.mathiasbader.de/`
 in KAS account `w021e1af` (shared with mathiasbader.de).

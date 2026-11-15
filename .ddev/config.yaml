@@ -1,13 +1,13 @@
-name: magic-go
+name: magic-mathiasbader
 type: php
 docroot: public
 php_version: "8.5"
-webserver_type: nginx-fpm
+webserver_type: apache-fpm
 xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns:
-  - www.magic-go.local
-  - magic-go.local
+  - www.magic.mathiasbader.local
+  - magic.mathiasbader.local
 database:
     type: mariadb
     version: "11.8"

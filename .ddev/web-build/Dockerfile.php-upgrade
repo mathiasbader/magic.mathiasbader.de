@@ -1,0 +1,5 @@
+# The ddev-webserver image pins the PHP patch release it was built with.
+# Upgrade all installed PHP 8.5 packages to the latest patch from deb.sury.org.
+RUN apt-get update \
+    && apt-get install -y --only-upgrade $(dpkg-query -W -f='${db:Status-Status} ${Package}\n' 'php8.5*' | awk '$1 == "installed" {print $2}') \
+    && rm -rf /var/lib/apt/lists/*
