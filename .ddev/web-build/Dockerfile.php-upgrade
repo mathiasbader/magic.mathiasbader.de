@@ -1,5 +1,21 @@
 # The ddev-webserver image pins the PHP patch release it was built with.
 # Upgrade all installed PHP 8.5 packages to the latest patch from deb.sury.org.
-RUN apt-get update \
-    && apt-get install -y --only-upgrade $(dpkg-query -W -f='${db:Status-Status} ${Package}\n' 'php8.5*' | awk '$1 == "installed" {print $2}') \
+#
+# --force-confold keeps ddev's own php-fpm.conf etc.: the webserver image patches
+# those conffiles, so a newer package otherwise opens an interactive dpkg prompt
+# that cannot be answered during a build ("end of file on stdin at conffile prompt").
+#
+# The upgrade is optional: if it fails, the image keeps the PHP it ships with and
+# the build goes on. Extensions such as imagick and apcu are built from one source
+# package for every PHP version, so upgrading php8.5-imagick also pulls
+# php8.4-imagick, and sury.org sometimes lists a version in its index before the
+# file is on the server (404). That used to stop "ddev start" altogether
+# (28.11.2026). apt fetches everything before it installs anything, so a failed
+# download leaves nothing half upgraded.
+RUN DEBIAN_FRONTEND=noninteractive apt-get update \
+    && { DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade \
+        -o Dpkg::Options::=--force-confdef \
+        -o Dpkg::Options::=--force-confold \
+        $(dpkg-query -W -f='${db:Status-Status} ${Package}\n' 'php8.5*' | awk '$1 == "installed" {print $2}') \
+        || echo "WARNING: PHP 8.5 patch upgrade skipped, keeping the image's PHP"; } \
     && rm -rf /var/lib/apt/lists/*
